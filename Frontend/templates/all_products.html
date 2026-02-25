@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1 class="text-center text-warning fs-1 m-3">Products List</h1>
+<div class="container">
+    <h2><a class="btn btn-info fs-4 float-end m-4 text-light bg-primary fw-bold" href={% url 'add_product' %}>Add
+            Product</a>
+    </h2>
+</div>
+
+<div class="container">
+    <table class="table table-dark text-center">
+        <tr class="text-primary">
+            <th>Product name</th>
+            <th>Product Code</th>
+            <th>Price</th>
+            <th>Gst</th>
+            <th>Food Product</th>
+            <th>Picture</th>
+            <th>Edit</th>
+            <th>Remove</th>
+        </tr>
+        {% for product in products %}
+        <tr>
+            <td>{{product.product_name}}</td>
+            <td>{{product.product_code}}</td>
+            <td>{{product.price}}</td>
+            <td>{{product.gst}}</td>
+            <td>{{product.food_product}}</td>
+            <td>
+                {% if product.picture %}
+                <img src="{{ product.picture.url }}" alt="mobile" width="250px" height="250px">
+                <!-- {{product.picture}} -->
+                {% else %}
+                No Picture
+                {% endif %}
+            </td>
+            <td><a class="btn btn-warning" href="{% url 'edit_product' product.id  %}">Update</a></td>
+            <td><a class="btn btn-danger" href="{% url 'delete_product' product.id  %}">Delete</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+{% endblock %}

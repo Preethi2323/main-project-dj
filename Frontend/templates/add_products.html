@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1 class="text-center fs-1  m-3 text-warning">Products Add Page</h1>
+<div class="container">
+    <a class="btn btn-info fs-4 float-end m-4 bg-primary text-light fw-bold" href={% url 'all_products' %}>Back</a>
+</div>
+<br><br><br>
+<div class="container text-light">
+    <form action="" class="text-light fw-bolder" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ product_form }}
+        <br>
+        <br>
+        <input class="btn btn-primary" type="submit" value="Add Product">
+    </form>
+</div>
+
+{% endblock %}
